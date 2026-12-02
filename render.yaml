@@ -1,0 +1,12 @@
+# Blueprint de Render: despliega el servicio con un clic (New + > Blueprint)
+services:
+  - type: web
+    name: markitdown-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: API_KEY
+        sync: false        # Render te pedirá el valor al crear el servicio
+      - key: MAX_MB
+        value: "10"        # límite de tamaño del PDF (la capa gratuita tiene poca RAM)
